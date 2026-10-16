@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Alcance Docente por Título</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="https://www.cgepm.gov.ar/build/images/marcas/2025/cge/cge-isologo.02b56ec1.svg" alt="Consejo General de Educación" width="250" style="margin-bottom: 20px;">
+            <h1>Consultor de Alcance de Títulos</h1>
+            <p>Ingresa o selecciona tu título universitario para conocer las asignaturas y niveles que puedes habilitar para docencia.</p>
+        </header>
+
+        <main>
+            <div class="search-box">
+                <input type="text" id="tituloInput" placeholder="Busca tu título (ej. Profesor en Lengua)..." autocomplete="off">
+                <button type="button" id="btnBuscarTitulos">Buscar Títulos</button>
+            </div>
+
+            <!-- Paso 1: Lista de títulos encontrados -->
+            <div id="listaTitulosContainer" class="result-container hidden" style="margin-bottom: 20px;">
+                <h3>Selecciona tu Título Exacto:</h3>
+                <select id="selectTitulos" size="5" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 1rem;">
+                    <!-- Se llena dinámicamente -->
+                </select>
+                <button type="button" id="btnVerAlcance" style="margin-top: 10px; width: 100%;">Ver Alcance del Título Seleccionado</button>
+            </div>
+
+            <!-- Paso 2: Tabla de resultados -->
+            <div id="resultadoContainer" class="result-container hidden">
+                <h2>Resultado para: <span id="tituloNombre" style="color: #2c3e50;"></span></h2>
+                
+                <!-- Filtro secundario por materia -->
+                <div style="margin: 15px 0;">
+                    <input type="text" id="filtroMateria" placeholder="Filtrar materia o unidad curricular dentro de este título..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 6px;">
+                </div>
+
+                <div class="result-grid" style="grid-template-columns: 1fr;">
+                    <div class="card">
+                        <h3>Materias / Unidades Curriculares Habilitadas</h3>
+                        <div style="overflow-x: auto;">
+                            <table id="tablaMaterias" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                                <thead>
+                                    <tr style="background-color: #f2f2f2; text-align: left;">
+                                        <th style="padding: 8px; border: 1px solid #ddd;">Unidad Curricular</th>
+                                        <th style="padding: 8px; border: 1px solid #ddd;">Año</th>
+                                        <th style="padding: 8px; border: 1px solid #ddd;">Modalidad / Orientación</th>
+                                        <th style="padding: 8px; border: 1px solid #ddd;">Alcance</th>
+                                        <th style="padding: 8px; border: 1px solid #ddd;">Pág.</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cuerpoTablaMaterias">
+                                    <!-- Datos dinámicos -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
